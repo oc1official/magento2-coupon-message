@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+
+    <!--
+        Plugin registered globally (etc/di.xml, not etc/frontend/di.xml),
+        so that it works in all areas of the application.
+    -->
+    <type name="Magento\Checkout\Controller\Cart\CouponPost">
+        <plugin name="furman_coupon_message"
+                type="Furman\CouponMessage\Plugin\CouponPostPlugin"
+                sortOrder="10"/>
+    </type>
+
+    <!-- REST and GraphQL; the cart controller does not use this interface. -->
+    <type name="Magento\Quote\Api\CouponManagementInterface">
+        <plugin name="furman_coupon_message_api"
+                type="Furman\CouponMessage\Plugin\CouponManagementPlugin"/>
+    </type>
+
+    <!-- Dedicated log file: var/log/furman_couponmessage.log -->
+    <type name="Furman\CouponMessage\Logger\Logger">
+        <arguments>
+            <argument name="name" xsi:type="string">furman_couponmessage</argument>
+            <argument name="handlers" xsi:type="array">
+                <item name="debug" xsi:type="object">Furman\CouponMessage\Logger\Handler</item>
+            </argument>
+        </arguments>
+    </type>
+
+</config>

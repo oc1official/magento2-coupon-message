@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <furman_couponmessage>
+            <general>
+                <enabled>1</enabled>
+                <message_type>notice</message_type>
+                <handle_not_applicable>1</handle_not_applicable>
+                <message_not_applicable></message_not_applicable>
+                <handle_expired>1</handle_expired>
+                <message_expired></message_expired>
+                <handle_used_up>1</handle_used_up>
+                <message_used_up></message_used_up>
+                <log_enabled>0</log_enabled>
+            </general>
+        </furman_couponmessage>
+    </default>
+</config>
